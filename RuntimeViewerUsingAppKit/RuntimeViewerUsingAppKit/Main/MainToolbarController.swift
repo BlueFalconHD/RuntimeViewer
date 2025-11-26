@@ -39,6 +39,7 @@ extension NSToolbarItem.Identifier {
         static let contentBack: NSToolbarItem.Identifier = "contentBack"
         static let share: NSToolbarItem.Identifier = "share"
         static let save: NSToolbarItem.Identifier = "save"
+		static let exportAll: NSToolbarItem.Identifier = "exportAll"
         static let inspector: NSToolbarItem.Identifier = "inspector"
         static let switchSource: NSToolbarItem.Identifier = "switchSource"
         static let inspectorTrackingSeparator: NSToolbarItem.Identifier = "inspectorTrackingSeparator"
@@ -114,6 +115,8 @@ class MainToolbarController: NSObject, NSToolbarDelegate {
 
     let saveItem = IconButtonToolbarItem(itemIdentifier: .Main.save, icon: .squareAndArrowDown)
 
+	let exportAllItem = IconButtonToolbarItem(itemIdentifier: .Main.exportAll, icon: .squareAndArrowDown)
+
     let switchSourceItem = SwitchSourceToolbarItem()
 
     let generationOptionsItem = IconButtonToolbarItem(itemIdentifier: .Main.generationOptions, icon: .ellipsisCurlybraces)
@@ -154,6 +157,7 @@ class MainToolbarController: NSObject, NSToolbarDelegate {
             .Main.fontSizeLarger,
             .Main.generationOptions,
             .Main.save,
+			.Main.exportAll,
             .Main.share,
             .Main.inspectorTrackingSeparator,
             .flexibleSpace,
@@ -171,6 +175,7 @@ class MainToolbarController: NSObject, NSToolbarDelegate {
             .Main.inspector,
             .Main.share,
             .Main.save,
+			.Main.exportAll,
             .Main.switchSource,
             .Main.generationOptions,
             .Main.fontSizeSmaller,
@@ -193,6 +198,8 @@ class MainToolbarController: NSObject, NSToolbarDelegate {
             return sharingServicePickerItem
         case .Main.save:
             return saveItem
+		case .Main.exportAll:
+			return exportAllItem
         case .Main.switchSource:
             return switchSourceItem
         case .Main.generationOptions:
